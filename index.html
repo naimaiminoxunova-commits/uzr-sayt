@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Muhim Savol 😌</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  margin-top: 120px;
+  background-color: #fff5f7;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 26px;
+  position: relative;
+  z-index: 2;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  margin: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+  position: relative;
+  z-index: 2;
+}
+
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  position: absolute;
+  background-color: #999;
+  color: white;
+}
+
+.heart {
+  position: absolute;
+  top: -20px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>Mani hafa qiganizzi tan olib, bugun norm uzr so'rab aylantirasizmi? 😌</h1>
+
+<button id="yesBtn" onclick="yes()">HA albatta ❤️</button>
+<button id="noBtn" onmouseover="moveButton()">YO‘Q 😅</button>
+
+<script>
+function yes() {
+  document.body.innerHTML = "<h1>Bilardim 😌❤️ Endi tayyorlaning, aylanishga chiqamiz!</h1>";
+}
+
+function moveButton() {
+  const btn = document.getElementById("noBtn");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+// Yurakcha generator
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
